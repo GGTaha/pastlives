@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d0mghxsync306"
+path="res://.godot/imported/Game of Thrones Main Theme - Ramin Djawadi (The Arabic VersionGº+Rendition)#.wav-38824e29051b231f1e65207690313a07.sample"
+
+[deps]
+
+source_file="res://assets/Game of Thrones Main Theme - Ramin Djawadi (The Arabic VersionGº+Rendition)#.wav"
+dest_files=["res://.godot/imported/Game of Thrones Main Theme - Ramin Djawadi (The Arabic VersionGº+Rendition)#.wav-38824e29051b231f1e65207690313a07.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

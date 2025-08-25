@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://b3wa0pvnj008x"]
+
+[ext_resource type="Texture2D" uid="uid://gia3y8b82i5l" path="res://assets/Win.png" id="1_826fv"]
+[ext_resource type="Texture2D" uid="uid://foyd377ivwo5" path="res://assets/player-export.png" id="2_iiocm"]
+
+[node name="Win" type="Node2D"]
+
+[node name="Win" type="Sprite2D" parent="."]
+position = Vector2(160, 90)
+texture = ExtResource("1_826fv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Player-export" type="Sprite2D" parent="."]
+position = Vector2(161, 138)
+scale = Vector2(6.90625, 6.90625)
+texture = ExtResource("2_iiocm")

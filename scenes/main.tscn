@@ -1,0 +1,95 @@
+[gd_scene load_steps=16 format=3 uid="uid://midci36ds6y1"]
+
+[ext_resource type="Script" uid="uid://cfwruqevm0l0e" path="res://scripts/main.gd" id="1_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://djs4lfasan2ty" path="res://assets/mainscreen.png" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://hl4dopod2700" path="res://assets/playButton.png" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dyr8dc6gh3dkk" path="res://assets/playButtonHover.png" id="3_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://ymwvw4h7o2j8" path="res://assets/LevelSelector.png" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://byhkt6ca656el" path="res://assets/Level1.png" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://dhr6dagko87m5" path="res://assets/Level2.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://dgtf4502uyvw0" path="res://assets/Level1H.png" id="7_ya4ey"]
+[ext_resource type="Texture2D" uid="uid://igmoqd7r62t0" path="res://assets/Level3.png" id="8_tipki"]
+[ext_resource type="Texture2D" uid="uid://dujf2sl2husaf" path="res://assets/Level2H.png" id="9_eb6dy"]
+[ext_resource type="Texture2D" uid="uid://dll5v6ijvg0fq" path="res://assets/Level 0_3.png" id="10_trceg"]
+[ext_resource type="Texture2D" uid="uid://dfqy566jg1b6p" path="res://assets/Level 0_3H.png" id="11_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://cda4uqdv5njm4" path="res://assets/Level3H.png" id="11_trceg"]
+[ext_resource type="Texture2D" uid="uid://jw7ha5l2fnwn" path="res://assets/Level5.png" id="14_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://n5x7nd74mfkl" path="res://assets/Level5H.png" id="15_jbj1t"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_jyhfs")
+
+[node name="Mainscreen" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(160, 90)
+texture = ExtResource("1_sugp2")
+
+[node name="playButton" type="TextureButton" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 135.0
+offset_top = 80.0
+offset_right = 185.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+texture_normal = ExtResource("2_jyhfs")
+texture_hover = ExtResource("3_tbgi4")
+
+[node name="Node2D" type="Node2D" parent="."]
+visible = false
+
+[node name="LevelSelector" type="Sprite2D" parent="Node2D"]
+position = Vector2(160, 90)
+texture = ExtResource("5_tbgi4")
+
+[node name="Level1" type="TextureButton" parent="Node2D"]
+offset_left = 61.0
+offset_top = 59.0
+offset_right = 133.0
+offset_bottom = 103.0
+texture_normal = ExtResource("6_tefeu")
+texture_hover = ExtResource("7_ya4ey")
+
+[node name="Level2" type="TextureButton" parent="Node2D"]
+offset_left = 127.0
+offset_top = 59.0
+offset_right = 199.0
+offset_bottom = 103.0
+texture_normal = ExtResource("7_o6xl0")
+texture_hover = ExtResource("9_eb6dy")
+
+[node name="Level0_3" type="TextureButton" parent="Node2D"]
+offset_left = 197.0
+offset_top = 59.0
+offset_right = 269.0
+offset_bottom = 103.0
+texture_normal = ExtResource("10_trceg")
+texture_hover = ExtResource("11_a8y0u")
+
+[node name="Level3" type="TextureButton" parent="Node2D"]
+offset_left = 61.0
+offset_top = 100.0
+offset_right = 133.0
+offset_bottom = 144.0
+texture_normal = ExtResource("8_tipki")
+texture_hover = ExtResource("11_trceg")
+
+[node name="Level5" type="TextureButton" parent="Node2D"]
+offset_left = 131.0
+offset_top = 102.0
+offset_right = 203.0
+offset_bottom = 146.0
+texture_normal = ExtResource("14_jkv2x")
+texture_hover = ExtResource("15_jbj1t")
+
+[connection signal="button_up" from="playButton" to="." method="_on_play_button_button_up"]
+[connection signal="button_down" from="Node2D/Level1" to="." method="_on_level_1_button_down"]
+[connection signal="pressed" from="Node2D/Level2" to="." method="_on_level_2_pressed"]
+[connection signal="pressed" from="Node2D/Level0_3" to="." method="_on_level_0_3_pressed"]
+[connection signal="pressed" from="Node2D/Level3" to="." method="_on_level_3_pressed"]
+[connection signal="pressed" from="Node2D/Level5" to="." method="_on_level_5_pressed"]

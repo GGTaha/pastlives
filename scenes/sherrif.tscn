@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://coorxxori03w8"]
+
+[ext_resource type="Texture2D" uid="uid://ye5tiaev3n3a" path="res://assets/Sprite-0003.png" id="1_5uei1"]
+[ext_resource type="Script" uid="uid://s4xxdlrvfdv1" path="res://scripts/sherrif.gd" id="1_qdaaa"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qdaaa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5uei1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pmybu"]
+size = Vector2(20, 22)
+
+[node name="sherrif" type="CharacterBody2D"]
+script = ExtResource("1_qdaaa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(85, 34)
+sprite_frames = SubResource("SpriteFrames_qdaaa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(85, 35)
+shape = SubResource("RectangleShape2D_pmybu")

@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://d07okiullfm3r"]
+
+[ext_resource type="Texture2D" uid="uid://dq7p1bmndtcja" path="res://assets/Platform.png" id="1_8o2wm"]
+[ext_resource type="Script" uid="uid://b08whoiqj6xgb" path="res://scripts/elevator.gd" id="1_jmdsd"]
+[ext_resource type="Texture2D" uid="uid://5pyp37s1dbni" path="res://assets/PlatformB.png" id="2_gisge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lbij"]
+size = Vector2(32, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jmdsd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gisge")
+}],
+"loop": true,
+"name": &"blue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8o2wm")
+}],
+"loop": true,
+"name": &"red",
+"speed": 5.0
+}]
+
+[node name="elevator" type="StaticBody2D"]
+script = ExtResource("1_jmdsd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(34, -9)
+shape = SubResource("RectangleShape2D_8lbij")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(34, -9)
+sprite_frames = SubResource("SpriteFrames_jmdsd")
+animation = &"blue"
